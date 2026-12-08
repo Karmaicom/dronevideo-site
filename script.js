@@ -47,19 +47,11 @@ if (form) {
     if (data['E-mail']) data._replyto = data['E-mail'];
 
     try {
-      const r = await fetch('https://formsubmit.co/ajax/' + EMAIL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
-      });
-      const j = await r.json().catch(() => ({}));
-      console.log('FormSubmit:', r.status, j);
-      if (!r.ok || j.success === 'false' || j.success === false) {
-        const m = String(j.message || '');
-        const e = new Error(m || 'Falha no envio');
-        e.needsActivation = /activat|activation|confirm/i.test(m);
-        throw e;
-      }
+      // Envio como formulário comum (requisição simples, sem pré-verificação CORS).
+      // A resposta do FormSubmit é opaca neste modo; erros de rede ainda caem no catch.
+      const body = new URLSearchParams();
+      Object.entries(data).forEach(([k, v]) => body.append(k, v));
+      await fetch('https://formsubmit.co/' + EMAIL, { method: 'POST', mode: 'no-cors', body });
       form.reset(); toggle();
       show('ok', 'Solicitação enviada com sucesso! Entrarei em contato em breve.');
     } catch (err) {
@@ -67,9 +59,7 @@ if (form) {
       const body = Object.entries(data).filter(([k]) => !k.startsWith('_')).map(([k, v]) => k + ': ' + v).join('\n');
       const href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
       console.error('Erro no envio:', err);
-      show('err', err.needsActivation
-        ? 'O formulário está sendo ativado. Um e-mail de confirmação foi enviado para ' + EMAIL + '. Depois de confirmar, tente enviar novamente. Enquanto isso, você pode enviar por e-mail: '
-        : 'Não foi possível enviar automaticamente. Clique para enviar pelo seu e-mail: ');
+      show('err', 'Não foi possível enviar automaticamente. Clique para enviar pelo seu e-mail: ');
       const a = document.createElement('a'); a.href = href; a.textContent = 'abrir e-mail'; a.style.textDecoration = 'underline';
       msg.appendChild(a);
     } finally {

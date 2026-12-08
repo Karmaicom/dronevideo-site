@@ -7,7 +7,7 @@ const form = document.getElementById('quote-form');
 if (form) {
   const EMAIL = 'karmaicom@gmail.com';
   // Chave pública do Web3Forms (gratuita). Gere em web3forms.com informando o e-mail karmaicom@gmail.com
-  const ACCESS_KEY = 'COLE_AQUI_SUA_CHAVE';
+  const ACCESS_KEY = '49aa54ee-3936-4986-bb35-34634049d8d9';
   const aulas = document.getElementById('box-aulas');
   const film = document.getElementById('box-filmagem');
   const msg = document.getElementById('form-msg');

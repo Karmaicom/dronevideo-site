@@ -6,6 +6,8 @@ if (mb) mb.addEventListener('click', () => document.querySelector('nav ul').clas
 const form = document.getElementById('quote-form');
 if (form) {
   const EMAIL = 'karmaicom@gmail.com';
+  // Chave pública do Web3Forms (gratuita). Gere em web3forms.com informando o e-mail karmaicom@gmail.com
+  const ACCESS_KEY = 'COLE_AQUI_SUA_CHAVE';
   const aulas = document.getElementById('box-aulas');
   const film = document.getElementById('box-filmagem');
   const msg = document.getElementById('form-msg');
@@ -47,11 +49,16 @@ if (form) {
     if (data['E-mail']) data._replyto = data['E-mail'];
 
     try {
-      // Envio como formulário comum (requisição simples, sem pré-verificação CORS).
-      // A resposta do FormSubmit é opaca neste modo; erros de rede ainda caem no catch.
-      const body = new URLSearchParams();
-      Object.entries(data).forEach(([k, v]) => body.append(k, v));
-      await fetch('https://formsubmit.co/' + EMAIL, { method: 'POST', mode: 'no-cors', body });
+      if (!ACCESS_KEY || ACCESS_KEY.startsWith('COLE_')) throw new Error('Chave do Web3Forms não configurada');
+      const payload = Object.assign({ access_key: ACCESS_KEY, subject: data._subject, from_name: data['Nome'] || 'Site DroneVideo', replyto: data['E-mail'] || '' }, data);
+      ['_subject', '_template', '_captcha', '_replyto'].forEach(k => delete payload[k]);
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.success) throw new Error(j.message || ('Falha no envio (' + r.status + ')'));
       form.reset(); toggle();
       show('ok', 'Solicitação enviada com sucesso! Entrarei em contato em breve.');
     } catch (err) {

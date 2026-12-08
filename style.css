@@ -22,7 +22,7 @@ h1,h2,h3{font-family:"Rajdhani","Segoe UI",system-ui,sans-serif;text-transform:u
 
 /* Header */
 header.site{position:sticky;top:0;z-index:50;background:rgba(6,6,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
 .brand{display:flex;align-items:center;gap:12px;font-family:"Rajdhani",sans-serif;font-weight:700;font-size:1.3rem;text-transform:uppercase;letter-spacing:.04em}
 .brand img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 14px rgba(140,255,46,.35)}
 .brand span b{color:var(--green)}
@@ -127,3 +127,19 @@ footer a{color:var(--green)}
 
 .brand .wm{display:flex;flex-direction:column;line-height:1}
 .brand .wm small{font-family:"Inter",sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.14em;color:var(--muted);margin-top:3px}
+
+/* ===== Imagem do piloto (recorte com fundo transparente) ===== */
+.brand img{border-radius:50%;object-fit:cover;background:radial-gradient(circle at 50% 35%,rgba(138,31,224,.8),#0a0a0d 75%)}
+.hero-logo .ring{position:relative;width:min(560px,92vw);aspect-ratio:auto;border-radius:0}
+.hero-logo .ring::before{content:"";position:absolute;inset:6% 4% 2% 12%;border-radius:50%;background:radial-gradient(circle,rgba(138,31,224,.55) 0%,transparent 68%);filter:blur(30px);z-index:0}
+.hero-logo img{position:relative;z-index:1;width:100%;height:auto;border-radius:0;box-shadow:none;object-fit:contain;filter:drop-shadow(0 18px 34px rgba(0,0,0,.55))}
+@media(max-width:860px){.hero-logo .ring{width:min(340px,86vw)}}
+
+/* ===== Emblema (logotipo) no topo ===== */
+.brand img{width:62px;height:62px;border-radius:0;background:none;box-shadow:none;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+
+/* ===== Emblema grande na página inicial ===== */
+.hero-logo .ring{width:min(440px,88vw);aspect-ratio:1}
+.hero-logo .ring::before{inset:8%;border-radius:50%}
+.hero-logo img{filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
+@media(max-width:860px){.hero-logo .ring{width:min(280px,76vw)}}

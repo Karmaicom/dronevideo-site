@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DroneVideo by Karmaicom FPV</title>
+<meta name="description" content="Solicite um orçamento de aulas de drone ou serviço de filmagem aérea com Karmaicom FPV.">
+<link rel="canonical" href="https://dronevideo.com.br/contato.html">
+<meta property="og:site_name" content="DroneVideo by Karmaicom FPV">
+<meta property="og:title" content="DroneVideo by Karmaicom FPV">
+<meta name="application-name" content="DroneVideo by Karmaicom FPV">
+<meta name="apple-mobile-web-app-title" content="DroneVideo by Karmaicom FPV">
+<meta property="og:url" content="https://dronevideo.com.br/contato.html">
+<meta property="og:image" content="https://dronevideo.com.br/img/logo.jpg">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="brand" href="index.html"><img src="img/logo.jpg" alt="Logotipo Karmaicom FPV"><span class="wm"><span>Drone<b>Video</b></span><small>by Karmaicom FPV</small></span></a>
+  <nav><ul>
+    <li><a class="link" href="index.html">Início</a></li>
+    <li><a class="link" href="index.html#servicos">Serviços</a></li>
+    <li><a class="link" href="index.html#aulas">Aulas</a></li>
+    <li><a class="link" href="https://www.instagram.com/karmaicom/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a class="btn btn-primary" style="padding:9px 20px" href="contato.html">Orçamento</a></li>
+  </ul></nav>
+  <button class="menu-btn" aria-label="Abrir menu">☰</button>
+</div></header>
+
+<main>
+<div class="page-title"><div class="wrap"><h1>Solicite seu <span>orçamento</span></h1><p>Preencha o formulário e retorno o mais rápido possível.</p></div></div>
+<div class="wrap contact">
+<form class="quote" id="quote-form" novalidate>
+  <div class="row">
+    <div class="field"><label class="lbl" for="nome">Nome *</label><input type="text" id="nome" name="Nome" required autocomplete="name"></div>
+    <div class="field"><label class="lbl" for="tel">WhatsApp / Telefone *</label><input type="tel" id="tel" name="Telefone" required autocomplete="tel"></div>
+  </div>
+  <div class="field"><label class="lbl" for="email">E-mail *</label><input type="email" id="email" name="E-mail" required autocomplete="email"></div>
+
+  <fieldset>
+    <legend>Qual orçamento você deseja? *</legend>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="Tipo de orçamento" value="Aulas individuais" required><span>Aulas individuais</span></label>
+      <label class="opt"><input type="radio" name="Tipo de orçamento" value="Serviço de filmagem"><span>Serviço de filmagem</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset id="box-aulas" class="hidden">
+    <legend>Local das aulas *</legend>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="Local da aula" value="Praia de São Conrado"><span>Praia de São Conrado</span></label>
+      <label class="opt"><input type="radio" name="Local da aula" value="Recreio dos Bandeirantes (próximo à Pedra do Pontal)"><span>Recreio dos Bandeirantes (próximo à Pedra do Pontal)</span></label>
+    </div>
+  </fieldset>
+
+  <div id="box-filmagem" class="hidden">
+    <fieldset>
+      <legend>Tipo de serviço de filmagem *</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="Tipo de filmagem" value="Ramo imobiliário"><span>Ramo imobiliário</span></label>
+        <label class="opt"><input type="radio" name="Tipo de filmagem" value="Casamento"><span>Casamento</span></label>
+        <label class="opt"><input type="radio" name="Tipo de filmagem" value="XV anos"><span>XV anos</span></label>
+        <label class="opt"><input type="radio" name="Tipo de filmagem" value="Eventos de Empresa"><span>Eventos de Empresa</span></label>
+        <label class="opt"><input type="radio" name="Tipo de filmagem" value="Marketing"><span>Marketing</span></label>
+      </div>
+    </fieldset>
+    <div class="row">
+      <div class="field"><label class="lbl" for="data">Data *</label><input type="date" id="data" name="Data"></div>
+      <div class="field"><label class="lbl" for="hora">Hora *</label><input type="time" id="hora" name="Hora"></div>
+    </div>
+  </div>
+
+  <div class="field"><label class="lbl" for="obs">Mensagem (opcional)</label><textarea id="obs" name="Mensagem" placeholder="Local, detalhes do projeto, dúvidas..."></textarea></div>
+  <button class="btn btn-primary" type="submit" style="width:100%">Solicitar orçamento</button>
+  <div id="form-msg" class="msg hidden" role="status"></div>
+</form>
+
+<aside class="info">
+  <div class="card"><h3>Instagram</h3><p>Veja meus trabalhos e fale comigo por DM.</p><p style="margin-top:8px"><a href="https://www.instagram.com/karmaicom/" target="_blank" rel="noopener">@karmaicom</a></p></div>
+  <div class="card"><h3>E-mail</h3><p><a href="mailto:karmaicom@gmail.com">karmaicom@gmail.com</a></p></div>
+  <div class="card"><h3>Locais das aulas</h3><ul><li>Praia de São Conrado</li><li>Recreio dos Bandeirantes (próximo à Pedra do Pontal)</li></ul></div>
+</aside>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 <b style="color:var(--text)">DroneVideo</b> · dronevideo.com.br — Karmaicom FPV, piloto de drones DJI e FPV</span>
+  <span><a href="https://www.instagram.com/karmaicom/" target="_blank" rel="noopener">@karmaicom</a> · <a href="mailto:karmaicom@gmail.com">karmaicom@gmail.com</a></span>
+</div></footer>
+<script src="script.js"></script>
+</body></html>
